@@ -1,12 +1,15 @@
 import { records } from "./modules/records.js";
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
 import cookieParser from "cookie-parser";
+import { createRequire } from "node:module";
 import { ZodError } from "zod";
 import { env } from "./config/env.js";
 import { auth } from "./modules/auth/routes.js";
 import { dashboard } from "./modules/dashboard/routes.js";
+
+const require = createRequire(import.meta.url);
+const helmet = require("helmet");
 
 export const app = express();
 
