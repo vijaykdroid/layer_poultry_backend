@@ -1,9 +1,6 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { db } from "./config/db.js";
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
 async function main() {
   const password = process.env.OWNER_PASSWORD;
   if (!password || password.length < 12 || Buffer.byteLength(password) > 72)
@@ -13,25 +10,6 @@ async function main() {
   const username = process.env.OWNER_USERNAME || "owner";
   const name = process.env.OWNER_NAME || "Business Owner";
   const hash = await bcrypt.hash(password, 12);
-
-  const databaseInfo = await prisma.$queryRaw`
-  SELECT
-    current_database() AS database_name,
-    current_schema() AS schema_name,
-    current_user AS database_user,
-    inet_server_addr() AS server_address,
-    inet_server_port() AS server_port
-`;
-
-  console.log("Database connection:", databaseInfo);
-
-  const existingUsers = await prisma.$queryRaw`
-  SELECT id, name, username, is_active
-  FROM public.users
-`;
-
-  console.log("Existing users:", existingUsers);
-
   await db.$transaction(async (tx) => {
     await tx.$executeRaw`LOCK TABLE users IN SHARE ROW EXCLUSIVE MODE`;
     const existing = await tx.$queryRaw<
