@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { randomBytes, createHash } from "node:crypto";
 import { z } from "zod";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { db } from "../../config/db.js";
 import { env } from "../../config/env.js";
 import { authenticate, loadUser, User } from "../../middleware/auth.js";
